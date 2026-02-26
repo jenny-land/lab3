@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3: CSS Advaanced Layout - LENS COLLECTIVE</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- NAV--Grid: 3 columns -->
+    <nav class="nav">
+      <div class="nav__logo">LENS COLLECTIVE</div>
+      <ul class="nav__links">
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#members">Members</a></li>
+        <li><a href="#contact">Join</a></li>
+      </ul>
+      <div class="nav__issue">Issue № 07</div>
+    </nav>
+
+    <!-- HERO-- Grid: 4 col / 4 row w Named areas -->
+
+    <header class="hero" id="home">
+      <div class="hero__grid">
+        <div class="hero__eyebrow">EYEBROW — ticker text goes here</div>
+        <div class="hero__number">2026</div>
+        <div class="hero__title-block">TITLE BLOCK</div>
+        <div class="hero__img hero__img--a">IMAGE A</div>
+        <div class="hero__img hero__img--b">IMAGE B</div>
+        <div class="hero__text-block">BODY TEXT + CTA BUTTON</div>
+      </div>
+    </header>
+
+    <!-- BAND -->
+    <div class="band">BAND — marquee text strip</div>
+
+    <!-- GALLERY--Grid: 12 col / 3 row  w Named areas -->
+
+    <section class="gallery" id="gallery">
+      <div class="gallery__header">
+        <h2>Current Exhibition</h2>
+        <p>Spring Salon — March through May 2026</p>
+      </div>
+
+      <div class="gallery__grid">
+        <figure class="gallery__item gallery__item--tall">TALL — 01</figure>
+        <figure class="gallery__item gallery__item--wide">WIDE — 02</figure>
+        <figure class="gallery__item gallery__item--sq gallery__item--sq-a">
+          SQ A — 03
+        </figure>
+        <figure class="gallery__item gallery__item--sq gallery__item--sq-b">
+          SQ B — 04
+        </figure>
+        <figure class="gallery__item gallery__item--feature">
+          FEATURE — 05
+        </figure>
+        <figure class="gallery__item gallery__item--narrow">NARROW — 06</figure>
+      </div>
+    </section>
+
+    <!--  ABOUT--Grid: 4 col / 3 row w Named areas + min-content col
+       -->
+    <section class="about" id="about">
+      <div class="about__grid">
+        <div class="about__stamp">EST. 2019</div>
+        <div class="about__headline">HEADLINE</div>
+        <div class="about__body">BODY COPY</div>
+        <div class="about__img about__img--a">IMAGE A</div>
+        <div class="about__img about__img--b">IMAGE B</div>
+        <div class="about__stats">STATS ROW</div>
+      </div>
+    </section>
+
+    <!-- MEMBERS--Grid: auto-fill + minmax w grid-auto-flow: dense
+        -->
+    <section class="members" id="members">
+      <h2 class="members__title">Member Spotlight</h2>
+      <div class="members__grid">
+        <article class="member-card">MEMBER 01</article>
+        <article class="member-card">MEMBER 02</article>
+        <article class="member-card">MEMBER 03</article>
+        <article class="member-card">MEMBER 04</article>
+        <article class="member-card">MEMBER 05</article>
+        <article class="member-card">MEMBER 06</article>
+      </div>
+    </section>
+
+    <!--  CTA-- Grid: 3 col w Overlapping grid areas -->
+    <section class="cta" id="contact">
+      <div class="cta__grid">
+        <div class="cta__bg-text">JOIN</div>
+        <!-- overlaps all cols -->
+        <div class="cta__content">CONTENT + CTA</div>
+        <div class="cta__img">IMAGE</div>
+      </div>
+    </section>
+
+    <!-- FOOTER--Grid: 3 col / 2 row w Named areas -->
+    <footer class="footer">
+      <div class="footer__grid">
+        <div class="footer__logo">LOGO</div>
+        <nav class="footer__nav">NAV LINKS</nav>
+        <div class="footer__address">ADDRESS</div>
+        <div class="footer__copy">COPYRIGHT LINE</div>
+      </div>
+    </footer>
+  </body>
+</html>

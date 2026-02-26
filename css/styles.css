@@ -1,0 +1,361 @@
+/* ===================================================================
+   Lens Collective Website — 
+   ================================================================ */
+
+/* ── RESET ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── differenciating between cells w label & border ── */
+.nav,
+.hero__grid > *,
+.gallery__header > *,
+.gallery__item,
+.about__grid > *,
+.members__grid > *,
+.cta__grid > *,
+.footer__grid > * {
+  border: 2px dashed #999;
+  padding: 0.5rem;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #333;
+}
+
+/* ===================================================================
+   NAV
+   3-column grid: logo | links | issue number
+   ================================================================ */
+.nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: #e0ddd8;
+}
+
+.nav__logo {
+  background: #b5d5f5;
+} /* blue   */
+.nav__links {
+  background: #d5f5b5;
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+} /* green */
+.nav__issue {
+  background: #f5e6b5;
+} /* yellow */
+
+/* ====================================================================
+   HERO
+   4-col / 4-row named-area grid
+   
+   eyebrow | eyebrow | eyebrow | eyebrow
+   num     | title   | img-a   | img-a
+   num     | text    | img-a   | img-b
+   .       | text    | .       | img-b
+   ================================================================*/
+.hero {
+  padding-top: 4rem; /* offset for fixed nav later */
+  min-height: 100vh;
+  background: #1a1a1a;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 1.5fr;
+  grid-template-rows: auto 1fr 1fr auto;
+  grid-template-areas:
+    "eyebrow eyebrow eyebrow eyebrow"
+    "num     title   img-a   img-a  "
+    "num     text    img-a   img-b  "
+    ".       text    .       img-b  ";
+  min-height: calc(100vh - 4rem);
+}
+
+.hero__eyebrow {
+  grid-area: eyebrow;
+  background: #f5c5a5;
+}
+.hero__number {
+  grid-area: num;
+  background: #c5a5f5;
+}
+.hero__title-block {
+  grid-area: title;
+  background: #a5c5f5;
+}
+.hero__img--a {
+  grid-area: img-a;
+  background: #a5f5c5;
+  min-height: 200px;
+}
+.hero__img--b {
+  grid-area: img-b;
+  background: #f5a5c5;
+}
+.hero__text-block {
+  grid-area: text;
+  background: #f5f5a5;
+}
+
+/* ===================================================================
+   BAND
+   Full-width strip
+   ================================================================ */
+.band {
+  padding: 0.75rem 2rem;
+  background: #e8b090;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ===================================================================
+   GALLERY
+   12-col / 3-row named-area grid
+
+   tall  tall  tall  wide  wide  wide  wide  wide  wide  narr  narr  narr
+   tall  tall  tall  sq-a  sq-a  sq-a  sq-b  sq-b  sq-b  narr  narr  narr
+   feat  feat  feat  feat  feat  feat  feat  feat  feat  narr  narr  narr
+   ================================================================ */
+.gallery {
+  padding: 4rem 2rem;
+  background: #f0ede6;
+}
+
+.gallery__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 300px 300px 400px;
+  gap: 4px;
+  grid-template-areas:
+    "tall tall tall  wide wide wide wide wide wide narr narr narr"
+    "tall tall tall  sq-a sq-a sq-a sq-b sq-b sq-b narr narr narr"
+    "feat feat feat  feat feat feat feat feat feat  narr narr narr";
+}
+
+.gallery__item--tall {
+  grid-area: tall;
+  background: #b5d5f5;
+}
+.gallery__item--wide {
+  grid-area: wide;
+  background: #d5f5b5;
+}
+.gallery__item--sq-a {
+  grid-area: sq-a;
+  background: #f5e6b5;
+}
+.gallery__item--sq-b {
+  grid-area: sq-b;
+  background: #f5c5a5;
+}
+.gallery__item--feature {
+  grid-area: feat;
+  background: #c5a5f5;
+}
+.gallery__item--narrow {
+  grid-area: narr;
+  background: #f5a5c5;
+}
+
+/* ===================================================================
+   ABOUT
+   4-col / 3-row named-area grid
+   First column uses min-content for the stamp
+
+   stamp | headline | headline | img-a
+   stamp | body     | img-b    | img-a
+   .     | stats    | img-b    | img-a
+   =============================================================== */
+.about {
+  padding: 5rem 2rem;
+  background: #1a1a1a;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: min-content 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "stamp  headline  headline  img-a"
+    "stamp  body      img-b     img-a"
+    ".      stats     img-b     img-a";
+  gap: 1.5rem 2rem;
+  min-height: 500px;
+}
+
+.about__stamp {
+  grid-area: stamp;
+  background: #f5c5a5;
+  white-space: nowrap;
+}
+.about__headline {
+  grid-area: headline;
+  background: #b5d5f5;
+}
+.about__body {
+  grid-area: body;
+  background: #d5f5b5;
+}
+.about__img--a {
+  grid-area: img-a;
+  background: #a5f5c5;
+}
+.about__img--b {
+  grid-area: img-b;
+  background: #c5a5f5;
+}
+.about__stats {
+  grid-area: stats;
+  background: #f5f5a5;
+}
+
+/* ===================================================================
+   MEMBERS
+   auto-fill + minmax() responsive grid
+   grid-auto-flow: dense fills gaps
+   ================================================================ */
+.members {
+  padding: 5rem 2rem;
+  background: #f0ede6;
+}
+
+.members__title {
+  margin-bottom: 2rem;
+  font-size: 1.2rem;
+}
+
+.members__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  grid-auto-flow: dense;
+}
+
+.member-card {
+  background: #d5e5f5;
+  min-height: 350px;
+}
+
+/* ===================================================================
+   CTA
+   3-col grid with OVERLAPPING grid areas
+   bg-text spans ALL columns on row 1
+   content and img also sit on row 1
+   z-index will separate them in Step 3
+   ================================================================ */
+.cta {
+  padding: 5rem 2rem;
+  background: #f0ede6;
+}
+
+.cta__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  grid-template-rows: 500px;
+  /* Overlapping: bg-text and content/img share the same row */
+  grid-template-areas: "bg-text  content  img";
+  position: relative;
+}
+
+/* bg-text spans ALL 3 columns — overlaps content + img */
+.cta__bg-text {
+  grid-column: 1 / -1; /* <-- spans full width */
+  grid-row: 1;
+  background: rgba(200, 150, 150, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  color: rgba(0, 0, 0, 0.15);
+}
+
+/* content sits in the middle column, same row */
+.cta__content {
+  grid-column: 2;
+  grid-row: 1;
+  background: rgba(180, 210, 255, 0.7);
+  z-index: 1;
+}
+
+/* img sits in the right column, same row */
+.cta__img {
+  grid-column: 3;
+  grid-row: 1;
+  background: rgba(150, 220, 180, 0.7);
+  z-index: 1;
+}
+
+/* ===================================================================
+   FOOTER
+   3-col / 2-row named-area grid
+
+   logo  |  fnav  |  addr
+   copy  |  copy  |  copy
+   ================================================================ */
+.footer {
+  padding: 3rem 2rem 2rem;
+  background: #1a1a1a;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "logo  fnav  addr"
+    "copy  copy  copy";
+  gap: 1.5rem 2rem;
+}
+
+.footer__logo {
+  grid-area: logo;
+  background: #b5d5f5;
+}
+.footer__nav {
+  grid-area: fnav;
+  background: #d5f5b5;
+}
+.footer__address {
+  grid-area: addr;
+  background: #f5e6b5;
+}
+.footer__copy {
+  grid-area: copy;
+  background: #e0ddd8;
+}
