@@ -1,6 +1,12 @@
 /* ===================================================================
    Lens Collective Website — 
-   ================================================================ */
+   
+   Still need
+   - hover states
+   - transitions
+   - transforms
+   - animations
+   =================================================================== */
 
 /* ── RESET ── */
 *,
@@ -11,13 +17,42 @@
   padding: 0;
 }
 
-body {
-  font-family: sans-serif;
-  font-size: 14px;
+/* ===================================================================
+   CSS CUSTOM PROPERTIES
+   to create & change template styles across website
+   =================================================================== */
+:root {
+  /* Color palette */
+  --black: #0e0e0e;
+  --white: #f4f0e8;
+  --cream: #ede8dc;
+  --rust: #c94b2a;
+  --rust-lt: #e05a36;
+  --gray: #7a7570;
+  --border: #c5bfb5;
+
+  /* Typography */
+  --font-display: "Bebas Neue", sans-serif;
+  --font-serif: "DM Serif Display", serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Spacing */
+  --section-pad: clamp(4rem, 10vw, 9rem);
+  --gutter: clamp(1rem, 4vw, 3rem);
 }
 
-ul {
-  list-style: none;
+/* ── BASE ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.1vw, 1rem);
+  line-height: 1.7;
+  overflow-x: hidden;
 }
 
 img {
@@ -27,66 +62,136 @@ img {
   object-fit: cover;
 }
 
-/* ── differenciating between cells w label & border ── */
-.nav,
-.hero__grid > *,
-.gallery__header > *,
-.gallery__item,
-.about__grid > *,
-.members__grid > *,
-.cta__grid > *,
-.footer__grid > * {
-  border: 2px dashed #999;
-  padding: 0.5rem;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #333;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
 }
 
 /* ===================================================================
-   NAV
-   3-column grid: logo | links | issue number
-   ================================================================ */
+   TYPOGRAPHY w Reusable classes for section headings
+   =================================================================== */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Italics inside display headings */
+.section-title em,
+.about__headline em,
+.cta__content h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--rust);
+  text-transform: none;
+  display: block;
+}
+
+/* ===================================================================
+   BUTTONS
+   2 variants: outline and filled
+   =================================================================== */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid;
+  cursor: pointer;
+}
+
+.btn--outline {
+  border-color: var(--white);
+  color: var(--white);
+  background: transparent;
+}
+
+.btn--filled {
+  border-color: var(--rust);
+  color: var(--white);
+  background: var(--rust);
+}
+
+/* ===================================================================
+    NAV
+    3-column grid: logo | links | issue number
+   =================================================================== */
 .nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 1rem;
-  padding: 1rem 2rem;
-  background: #e0ddd8;
+  gap: 2rem;
+  padding: 1rem var(--gutter);
+
+  
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
 }
 
 .nav__logo {
-  background: #b5d5f5;
-} /* blue   */
-.nav__links {
-  background: #d5f5b5;
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
-} /* green */
-.nav__issue {
-  background: #f5e6b5;
-} /* yellow */
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  line-height: 1.1;
+  letter-spacing: 0.1em;
+}
 
-/* ====================================================================
-   HERO
+.nav__logo span {
+  color: var(--rust);
+}
+
+.nav__links {
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+}
+
+.nav__links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nav__issue {
+  font-size: 0.7rem;
+  color: var(--gray);
+  letter-spacing: 0.08em;
+}
+
+/* ===================================================================
+    HERO
    4-col / 4-row named-area grid
    
    eyebrow | eyebrow | eyebrow | eyebrow
    num     | title   | img-a   | img-a
    num     | text    | img-a   | img-b
    .       | text    | .       | img-b
-   ================================================================*/
+   =================================================================== */
 .hero {
-  padding-top: 4rem; /* offset for fixed nav later */
+  padding-top: 5rem; /* offset for fixed nav */
   min-height: 100vh;
-  background: #1a1a1a;
+
+
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
 }
 
 .hero__grid {
+ 
   display: grid;
   grid-template-columns: 1fr 2fr 2fr 1.5fr;
   grid-template-rows: auto 1fr 1fr auto;
@@ -95,69 +200,165 @@ img {
     "num     title   img-a   img-a  "
     "num     text    img-a   img-b  "
     ".       text    .       img-b  ";
-  min-height: calc(100vh - 4rem);
+  min-height: calc(100vh - 5rem);
 }
 
 .hero__eyebrow {
   grid-area: eyebrow;
-  background: #f5c5a5;
+  padding: 0.5rem var(--gutter);
+
+  
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--rust-lt);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
 .hero__number {
   grid-area: num;
-  background: #c5a5f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--gutter) 0.5rem;
+
+  
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+.hero__number span {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 4rem);
+  color: rgba(255, 255, 255, 0.08);
+  line-height: 1;
+}
+
 .hero__title-block {
   grid-area: title;
-  background: #a5c5f5;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--gutter);
+  padding-bottom: 1rem;
 }
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__title--big {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 11rem);
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+}
+
+.hero__title--serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  color: var(--rust-lt);
+  line-height: 1.1;
+  padding-left: 0.5rem;
+}
+
+.hero__img {
+  position: relative;
+  overflow: hidden;
+}
+
 .hero__img--a {
   grid-area: img-a;
-  background: #a5f5c5;
-  min-height: 200px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
 }
+
 .hero__img--b {
   grid-area: img-b;
-  background: #f5a5c5;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+.hero__img-label {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.06em;
+}
+
 .hero__text-block {
   grid-area: text;
-  background: #f5f5a5;
+  padding: 1.5rem var(--gutter) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.5rem;
+
+  
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* ===================================================================
+.hero__text-block p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+  max-width: 38ch;
+  line-height: 1.8;
+}
+
+/* ====================================================================
    BAND
-   Full-width strip
-   ================================================================ */
+   Full-width color strip
+   =================================================================== */
 .band {
-  padding: 0.75rem 2rem;
-  background: #e8b090;
-  font-size: 11px;
-  letter-spacing: 0.1em;
+
+  background: var(--rust);
+  color: var(--white);
+  padding: 0.6rem var(--gutter);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 /* ===================================================================
-   GALLERY
+    GALLERY
    12-col / 3-row named-area grid
 
    tall  tall  tall  wide  wide  wide  wide  wide  wide  narr  narr  narr
    tall  tall  tall  sq-a  sq-a  sq-a  sq-b  sq-b  sq-b  narr  narr  narr
    feat  feat  feat  feat  feat  feat  feat  feat  feat  narr  narr  narr
-   ================================================================ */
+   =================================================================== */
 .gallery {
-  padding: 4rem 2rem;
-  background: #f0ede6;
+  padding: var(--section-pad) var(--gutter);
+
+  
+  background: var(--cream);
 }
 
 .gallery__header {
+
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
+  margin-bottom: 3rem;
+
+ 
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.5rem;
+}
+
+.gallery__sub {
+  font-size: 0.78rem;
+  color: var(--gray);
+  letter-spacing: 0.06em;
 }
 
 .gallery__grid {
+  
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: 300px 300px 400px;
@@ -168,29 +369,95 @@ img {
     "feat feat feat  feat feat feat feat feat feat  narr narr narr";
 }
 
+.gallery__item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Grid area assignments */
 .gallery__item--tall {
   grid-area: tall;
-  background: #b5d5f5;
 }
 .gallery__item--wide {
   grid-area: wide;
-  background: #d5f5b5;
 }
 .gallery__item--sq-a {
   grid-area: sq-a;
-  background: #f5e6b5;
 }
 .gallery__item--sq-b {
   grid-area: sq-b;
-  background: #f5c5a5;
 }
 .gallery__item--feature {
   grid-area: feat;
-  background: #c5a5f5;
 }
 .gallery__item--narrow {
   grid-area: narr;
-  background: #f5a5c5;
+}
+
+/* Figcaption — positioned over image */
+figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  padding: 1.5rem 1rem 0.8rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+
+  /* Next--add slide-up reveal currently visible by default*/
+}
+
+.fig__num {
+  font-size: 0.65rem;
+  color: var(--rust-lt);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+.fig__title {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--white);
+  flex-grow: 1;
+}
+
+.fig__author {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.06em;
+}
+
+/* Feature item quote overlay */
+.gallery__feature-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  max-width: 600px;
+  width: 80%;
+}
+
+.gallery__pullquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--white);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.gallery__attrib {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.1em;
 }
 
 /* ===================================================================
@@ -201,13 +468,18 @@ img {
    stamp | headline | headline | img-a
    stamp | body     | img-b    | img-a
    .     | stats    | img-b    | img-a
-   =============================================================== */
+   =================================================================== */
 .about {
-  padding: 5rem 2rem;
-  background: #1a1a1a;
+  padding: var(--section-pad) var(--gutter);
+  overflow: hidden;
+
+  
+  background: var(--black);
+  color: var(--white);
 }
 
 .about__grid {
+  /* GRID 
   display: grid;
   grid-template-columns: min-content 1fr 1fr 1fr;
   grid-template-rows: auto auto auto;
@@ -215,147 +487,325 @@ img {
     "stamp  headline  headline  img-a"
     "stamp  body      img-b     img-a"
     ".      stats     img-b     img-a";
-  gap: 1.5rem 2rem;
+  gap: 2rem var(--gutter);
   min-height: 500px;
 }
 
 .about__stamp {
   grid-area: stamp;
-  background: #f5c5a5;
-  white-space: nowrap;
+
+ 
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: var(--rust);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  align-self: center;
+  border-left: 3px solid var(--rust);
+  padding-left: 0.75rem;
 }
+
 .about__headline {
   grid-area: headline;
-  background: #b5d5f5;
+  align-self: end;
 }
+
+.about__headline h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.about__headline h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--rust-lt);
+  text-transform: none;
+  display: block;
+}
+
 .about__body {
   grid-area: body;
-  background: #d5f5b5;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
+
+.about__body p {
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.8;
+  font-size: 0.9rem;
+  max-width: 38ch;
+}
+
+.about__img {
+  position: relative;
+  overflow: hidden;
+}
+
 .about__img--a {
   grid-area: img-a;
-  background: #a5f5c5;
 }
 .about__img--b {
   grid-area: img-b;
-  background: #c5a5f5;
 }
+
+.about__label {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.06em;
+  writing-mode: vertical-rl;
+}
+
+/* Stats bar */
 .about__stats {
   grid-area: stats;
-  background: #f5f5a5;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-end;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.stat__num {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--rust-lt);
+  line-height: 1;
+}
+
+.stat__desc {
+  font-size: 0.7rem;
+  color: var(--gray);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* ===================================================================
    MEMBERS
    auto-fill + minmax() responsive grid
    grid-auto-flow: dense fills gaps
-   ================================================================ */
+   =================================================================== */
 .members {
-  padding: 5rem 2rem;
-  background: #f0ede6;
+  padding: var(--section-pad) var(--gutter);
+
+  
+  background: var(--cream);
 }
 
 .members__title {
-  margin-bottom: 2rem;
-  font-size: 1.2rem;
+  margin-bottom: 3rem;
 }
 
 .members__grid {
+
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
   grid-auto-flow: dense;
 }
 
+/* Member card */
 .member-card {
-  background: #d5e5f5;
-  min-height: 350px;
+
+  background: var(--white);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.member-card__img {
+  height: 300px;
+  overflow: hidden;
+}
+
+.member-card__info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.member-card__name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.member-card__style {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+.member-card__info p {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.6;
+  margin-top: 0.25rem;
 }
 
 /* ===================================================================
    CTA
    3-col grid with OVERLAPPING grid areas
    bg-text spans ALL columns on row 1
-   content and img also sit on row 1
-   z-index will separate them in Step 3
-   ================================================================ */
+   content and img  on row 1
+   Overlapping areas — bg-text spans all cols
+
+   Next--z-index will separate them
+   =================================================================== */
 .cta {
-  padding: 5rem 2rem;
-  background: #f0ede6;
+  padding: var(--section-pad) var(--gutter);
+  overflow: hidden;
+
+ 
+  background: var(--cream);
+  border-top: 1px solid var(--border);
 }
 
 .cta__grid {
+  
   display: grid;
   grid-template-columns: 1fr 1.2fr 1fr;
   grid-template-rows: 500px;
-  /* Overlapping: bg-text and content/img share the same row */
-  grid-template-areas: "bg-text  content  img";
   position: relative;
+  align-items: center;
 }
 
-/* bg-text spans ALL 3 columns — overlaps content + img */
+/* Overlapping bg-text — spans all 3 columns */
 .cta__bg-text {
-  grid-column: 1 / -1; /* <-- spans full width */
+  grid-column: 1 / -1;
   grid-row: 1;
-  background: rgba(200, 150, 150, 0.3);
+
+
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 22vw, 20rem);
+  color: rgba(201, 75, 42, 0.07);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 5rem;
-  color: rgba(0, 0, 0, 0.15);
 }
 
-/* content sits in the middle column, same row */
+/* Content sits in middle column, same row */
 .cta__content {
   grid-column: 2;
   grid-row: 1;
-  background: rgba(180, 210, 255, 0.7);
-  z-index: 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-/* img sits in the right column, same row */
+.cta__content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.cta__content p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  max-width: 34ch;
+  line-height: 1.8;
+}
+
+/* Image sits in right column, same row */
 .cta__img {
   grid-column: 3;
   grid-row: 1;
-  background: rgba(150, 220, 180, 0.7);
-  z-index: 1;
+  z-index: 2;
+  overflow: hidden;
+  height: 500px;
+  position: relative;
+}
+
+/* Decorative offset border on the image box */
+.cta__img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid var(--rust);
+  z-index: 3;
+  transform: translate(12px, 12px);
 }
 
 /* ===================================================================
-   FOOTER
+   F0OTER
    3-col / 2-row named-area grid
 
    logo  |  fnav  |  addr
    copy  |  copy  |  copy
-   ================================================================ */
+   =================================================================== */
 .footer {
-  padding: 3rem 2rem 2rem;
-  background: #1a1a1a;
+  padding: 3rem var(--gutter) 2rem;
+
+  background: var(--black);
+  color: var(--white);
+  border-top: 3px solid var(--rust);
 }
 
 .footer__grid {
+  
   display: grid;
   grid-template-columns: auto 1fr 1fr;
   grid-template-rows: auto auto;
   grid-template-areas:
     "logo  fnav  addr"
     "copy  copy  copy";
-  gap: 1.5rem 2rem;
+  gap: 2rem var(--gutter);
+  align-items: start;
 }
 
 .footer__logo {
   grid-area: logo;
-  background: #b5d5f5;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
 }
+
 .footer__nav {
   grid-area: fnav;
-  background: #d5f5b5;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
 }
+
+.footer__nav a {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
 .footer__address {
   grid-area: addr;
-  background: #f5e6b5;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.6;
+  text-align: right;
 }
+
 .footer__copy {
   grid-area: copy;
-  background: #e0ddd8;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 0.06em;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
 }
