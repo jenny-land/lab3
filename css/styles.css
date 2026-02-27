@@ -39,6 +39,14 @@
   /* Spacing */
   --section-pad: clamp(4rem, 10vw, 9rem);
   --gutter: clamp(1rem, 4vw, 3rem);
+
+  /* reusable easing values */
+  --ease-smooth:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snappy:  cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast:   0.2s;
+  --t-medium: 0.35s;
+  --t-slow:   0.6s;
 }
 
 /* ── BASE ── */
@@ -108,16 +116,38 @@ ul {
   cursor: pointer;
 }
 
+    /* transitions */
+  transition:
+    background-color var(--t-fast) ease,
+    color            var(--t-fast) ease,
+    transform        var(--t-fast) ease,
+    box-shadow       var(--t-fast) ease;
+
 .btn--outline {
   border-color: var(--white);
   color: var(--white);
   background: transparent;
 }
 
+/* outline button hover */
+.btn--outline:hover {
+  background: var(--white);
+  color: var(--black);
+  /* transform: translate moves button up-left; box-shadow simulates depth */
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--rust);
+
 .btn--filled {
   border-color: var(--rust);
   color: var(--white);
   background: var(--rust);
+
+  /* filled button hover */
+.btn--filled:hover {
+  background: transparent;
+  color: var(--rust);
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--black);
 }
 
 /* ===================================================================
@@ -163,8 +193,26 @@ ul {
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+
+  position: relative;
+  padding-bottom: 2px;
 }
 
+/* underline */
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;     
+  height: 1px;
+  background: var(--rust);
+  transition: width var(--t-medium) ease;   /* ★ width animates on hover */
+}
+
+.nav__links a:hover::after {
+  width: 100%;        
+}
 .nav__issue {
   font-size: 0.7rem;
   color: var(--gray);
@@ -234,6 +282,17 @@ ul {
   font-size: clamp(2rem, 4vw, 4rem);
   color: rgba(255, 255, 255, 0.08);
   line-height: 1;
+
+  transition:
+    color var(--t-medium) ease,
+    transform var(--t-medium) ease;
+  display: inline-block; /* needed for transform to work on inline text */
+}
+
+/* hover the whole number column */
+.hero__number:hover span {
+  color: rgba(201, 75, 42, 0.5);
+  transform: scaleX(1.3); /* ★ horizontal stretch */
 }
 
 .hero__title-block {
@@ -263,11 +322,27 @@ ul {
   color: var(--rust-lt);
   line-height: 1.1;
   padding-left: 0.5rem;
+
+  transition: letter-spacing var(--t-slow) var(--ease-smooth);
+}
+
+/* hover the title block */
+.hero__title-block:hover .hero__title--serif {
+  letter-spacing: 0.06em;
 }
 
 .hero__img {
   position: relative;
   overflow: hidden;
+}
+
+/* img inside hero scale up on hover */
+.hero__img img {
+  transition: transform var(--t-slow) var(--ease-smooth);
+}
+
+.hero__img:hover img {
+  transform: scale(1.05); /* ★ zoom in */
 }
 
 .hero__img--a {
@@ -375,6 +450,15 @@ ul {
   cursor: pointer;
 }
 
+/* img scales up */
+.gallery__item img {
+  transition: transform var(--t-slow) var(--ease-smooth);
+}
+
+.gallery__item:hover img {
+  transform: scale(1.06); /* ★ zoom */
+}
+
 /* Grid area assignments */
 .gallery__item--tall {
   grid-area: tall;
@@ -407,7 +491,14 @@ figcaption {
   align-items: baseline;
   gap: 0.75rem;
 
-  /* Next--add slide-up reveal currently visible by default*/
+  /* start push below container */
+  transform: translateY(100%);
+  transition: transform var(--t-medium) ease;
+}
+
+/* slides into view */
+.gallery__item:hover figcaption {
+  transform: translateY(0); /* ★ back to natural position */
 }
 
 .fig__num {
