@@ -22,7 +22,6 @@
    to create & change template styles across website
    =================================================================== */
 :root {
-  /* Color palette */
   --black: #0e0e0e;
   --white: #f4f0e8;
   --cream: #ede8dc;
@@ -41,12 +40,12 @@
   --gutter: clamp(1rem, 4vw, 3rem);
 
   /* reusable easing values */
-  --ease-smooth:  cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --ease-bounce:  cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-snappy:  cubic-bezier(0.16, 1, 0.3, 1);
-  --t-fast:   0.2s;
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 0.2s;
   --t-medium: 0.35s;
-  --t-slow:   0.6s;
+  --t-slow: 0.6s;
 }
 
 /* ── BASE ── */
@@ -69,12 +68,10 @@ img {
   height: 100%;
   object-fit: cover;
 }
-
 a {
   color: inherit;
   text-decoration: none;
 }
-
 ul {
   list-style: none;
 }
@@ -90,7 +87,6 @@ ul {
   text-transform: uppercase;
 }
 
-/* Italics inside display headings */
 .section-title em,
 .about__headline em,
 .cta__content h2 em {
@@ -114,14 +110,14 @@ ul {
   padding: 0.75rem 1.75rem;
   border: 2px solid;
   cursor: pointer;
-}
 
-    /* transitions */
+  /* transitions */
   transition:
     background-color var(--t-fast) ease,
-    color            var(--t-fast) ease,
-    transform        var(--t-fast) ease,
-    box-shadow       var(--t-fast) ease;
+    color var(--t-fast) ease,
+    transform var(--t-fast) ease,
+    box-shadow var(--t-fast) ease;
+}
 
 .btn--outline {
   border-color: var(--white);
@@ -133,16 +129,18 @@ ul {
 .btn--outline:hover {
   background: var(--white);
   color: var(--black);
-  /* transform: translate moves button up-left; box-shadow simulates depth */
+
   transform: translate(-3px, -3px);
   box-shadow: 6px 6px 0 var(--rust);
+}
 
 .btn--filled {
   border-color: var(--rust);
   color: var(--white);
   background: var(--rust);
+}
 
-  /* filled button hover */
+/* filled button hover */
 .btn--filled:hover {
   background: transparent;
   color: var(--rust);
@@ -160,14 +158,11 @@ ul {
   left: 0;
   right: 0;
   z-index: 100;
-
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 2rem;
   padding: 1rem var(--gutter);
-
-  
   background: var(--cream);
   border-bottom: 1px solid var(--border);
 }
@@ -200,19 +195,20 @@ ul {
 
 /* underline */
 .nav__links a::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 0;     
+  width: 0; /* hidden by default */
   height: 1px;
   background: var(--rust);
-  transition: width var(--t-medium) ease;   /* ★ width animates on hover */
+  transition: width var(--t-medium) ease; /* ★ width animates on hover */
 }
 
 .nav__links a:hover::after {
-  width: 100%;        
+  width: 100%; /* ★ expands to full width */
 }
+
 .nav__issue {
   font-size: 0.7rem;
   color: var(--gray);
@@ -229,17 +225,14 @@ ul {
    .       | text    | .       | img-b
    =================================================================== */
 .hero {
-  padding-top: 5rem; /* offset for fixed nav */
+  padding-top: 5rem;
   min-height: 100vh;
-
-
   background: var(--black);
   color: var(--white);
   overflow: hidden;
 }
 
 .hero__grid {
- 
   display: grid;
   grid-template-columns: 1fr 2fr 2fr 1.5fr;
   grid-template-rows: auto 1fr 1fr auto;
@@ -254,8 +247,6 @@ ul {
 .hero__eyebrow {
   grid-area: eyebrow;
   padding: 0.5rem var(--gutter);
-
-  
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
@@ -272,8 +263,6 @@ ul {
   justify-content: center;
   align-items: center;
   padding: var(--gutter) 0.5rem;
-
-  
   border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -286,7 +275,7 @@ ul {
   transition:
     color var(--t-medium) ease,
     transform var(--t-medium) ease;
-  display: inline-block; /* needed for transform to work on inline text */
+  display: inline-block;
 }
 
 /* hover the whole number column */
@@ -371,8 +360,6 @@ ul {
   flex-direction: column;
   justify-content: flex-start;
   gap: 1.5rem;
-
-  
   border-right: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -388,7 +375,6 @@ ul {
    Full-width color strip
    =================================================================== */
 .band {
-
   background: var(--rust);
   color: var(--white);
   padding: 0.6rem var(--gutter);
@@ -409,19 +395,14 @@ ul {
    =================================================================== */
 .gallery {
   padding: var(--section-pad) var(--gutter);
-
-  
   background: var(--cream);
 }
 
 .gallery__header {
-
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   margin-bottom: 3rem;
-
- 
   border-bottom: 1px solid var(--border);
   padding-bottom: 1.5rem;
 }
@@ -433,7 +414,6 @@ ul {
 }
 
 .gallery__grid {
-  
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: 300px 300px 400px;
@@ -479,7 +459,7 @@ ul {
   grid-area: narr;
 }
 
-/* Figcaption — positioned over image */
+/* figcaption hidden below frame — slides up on hover */
 figcaption {
   position: absolute;
   bottom: 0;
@@ -491,7 +471,7 @@ figcaption {
   align-items: baseline;
   gap: 0.75rem;
 
-  /* start push below container */
+  /* starts pushed below the container */
   transform: translateY(100%);
   transition: transform var(--t-medium) ease;
 }
@@ -526,7 +506,7 @@ figcaption {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%); /* to center */
   text-align: center;
   z-index: 2;
   padding: 2rem;
@@ -534,6 +514,17 @@ figcaption {
   border: 1px solid rgba(255, 255, 255, 0.15);
   max-width: 600px;
   width: 80%;
+
+  /* fade + slight shrink on hover */
+  transition:
+    opacity var(--t-medium) ease,
+    transform var(--t-medium) ease;
+}
+
+/* quote fades out as image zooms in */
+.gallery__item--feature:hover .gallery__feature-text {
+  opacity: 0;
+  transform: translate(-50%, -48%) scale(0.97);
 }
 
 .gallery__pullquote {
@@ -563,14 +554,12 @@ figcaption {
 .about {
   padding: var(--section-pad) var(--gutter);
   overflow: hidden;
-
-  
   background: var(--black);
   color: var(--white);
 }
 
+/* GRID */
 .about__grid {
-  /* GRID 
   display: grid;
   grid-template-columns: min-content 1fr 1fr 1fr;
   grid-template-rows: auto auto auto;
@@ -584,8 +573,6 @@ figcaption {
 
 .about__stamp {
   grid-area: stamp;
-
- 
   font-family: var(--font-display);
   font-size: 2rem;
   line-height: 1;
@@ -593,10 +580,21 @@ figcaption {
   color: var(--rust);
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  transform: rotate(180deg);
+  transform: rotate(180deg); /* makes text read bottom-to-top */
   align-self: center;
   border-left: 3px solid var(--rust);
   padding-left: 0.75rem;
+
+  /* color and border fade on hover */
+  transition:
+    color var(--t-medium) ease,
+    border-color var(--t-medium) ease;
+}
+
+/* stamp shift to cream on hover */
+.about__stamp:hover {
+  color: var(--cream);
+  border-color: var(--cream);
 }
 
 .about__headline {
@@ -639,6 +637,15 @@ figcaption {
   overflow: hidden;
 }
 
+/* image zoom */
+.about__img img {
+  transition: transform var(--t-slow) var(--ease-smooth);
+}
+
+.about__img:hover img {
+  transform: scale(1.04); /* ★ gentle zoom — less dramatic than gallery */
+}
+
 .about__img--a {
   grid-area: img-a;
 }
@@ -656,7 +663,7 @@ figcaption {
   writing-mode: vertical-rl;
 }
 
-/* Stats bar */
+/* stats bar */
 .about__stats {
   grid-area: stats;
   display: flex;
@@ -675,6 +682,14 @@ figcaption {
   font-size: clamp(2.5rem, 5vw, 4rem);
   color: var(--rust-lt);
   line-height: 1;
+
+  transition: transform var(--t-medium) var(--ease-bounce);
+  display: inline-block;
+}
+
+/* a springy feel */
+.stat:hover .stat__num {
+  transform: translateY(-6px); /* ★ lift */
 }
 
 .stat__desc {
@@ -691,8 +706,6 @@ figcaption {
    =================================================================== */
 .members {
   padding: var(--section-pad) var(--gutter);
-
-  
   background: var(--cream);
 }
 
@@ -701,7 +714,6 @@ figcaption {
 }
 
 .members__grid {
-
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1.5rem;
@@ -710,15 +722,39 @@ figcaption {
 
 /* Member card */
 .member-card {
-
   background: var(--white);
   border: 1px solid var(--border);
   overflow: hidden;
+  position: relative;
+
+  /* lifts and rotates */
+  transition:
+    transform var(--t-medium) var(--ease-bounce),
+    box-shadow var(--t-medium) ease;
+}
+
+/* odd cards tilt left */
+.member-card:hover {
+  transform: translateY(-8px) rotate(-1.5deg); /* ★ lift + left tilt */
+  box-shadow: 8px 12px 0 var(--black);
+}
+
+/* even cards tilt right */
+.member-card:nth-child(even):hover {
+  transform: translateY(-8px) rotate(1.5deg); /* ★ lift + right tilt */
 }
 
 .member-card__img {
   height: 300px;
   overflow: hidden;
+}
+
+.member-card__img img {
+  transition: transform var(--t-slow) var(--ease-smooth);
+}
+
+.member-card:hover .member-card__img img {
+  transform: scale(1.07);
 }
 
 .member-card__info {
@@ -747,6 +783,31 @@ figcaption {
   margin-top: 0.25rem;
 }
 
+/* full card rust overlay fades in on hover */
+.member-card::after {
+  content: "View Portfolio →";
+  position: absolute;
+  inset: 0;
+  background: var(--rust);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.12em;
+
+  /* fully transparent — pointer-events off so it can't block hover */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-medium) ease;
+}
+
+/* ★ Step 3: overlay fades in, color covers card */
+.member-card:hover::after {
+  opacity: 0.92;
+}
+
 /* ===================================================================
    CTA
    3-col grid with OVERLAPPING grid areas
@@ -759,14 +820,11 @@ figcaption {
 .cta {
   padding: var(--section-pad) var(--gutter);
   overflow: hidden;
-
- 
   background: var(--cream);
   border-top: 1px solid var(--border);
 }
 
 .cta__grid {
-  
   display: grid;
   grid-template-columns: 1fr 1.2fr 1fr;
   grid-template-rows: 500px;
@@ -774,12 +832,9 @@ figcaption {
   align-items: center;
 }
 
-/* Overlapping bg-text — spans all 3 columns */
 .cta__bg-text {
   grid-column: 1 / -1;
   grid-row: 1;
-
-
   font-family: var(--font-display);
   font-size: clamp(8rem, 22vw, 20rem);
   color: rgba(201, 75, 42, 0.07);
@@ -789,9 +844,19 @@ figcaption {
   white-space: nowrap;
   display: flex;
   align-items: center;
+
+  /* slow horizonalcreep */
+  transition:
+    transform var(--t-slow) var(--ease-smooth),
+    color 2s ease;
 }
 
-/* Content sits in middle column, same row */
+/* hover the whole CTA section + big text drifts right and brightens */
+.cta:hover .cta__bg-text {
+  transform: translateX(2%); /* subtle right drift */
+  color: rgba(201, 75, 42, 0.13); /* brightens */
+}
+
 .cta__content {
   grid-column: 2;
   grid-row: 1;
@@ -815,7 +880,6 @@ figcaption {
   line-height: 1.8;
 }
 
-/* Image sits in right column, same row */
 .cta__img {
   grid-column: 3;
   grid-row: 1;
@@ -825,14 +889,30 @@ figcaption {
   position: relative;
 }
 
-/* Decorative offset border on the image box */
+/* offset border moves closer on hover */
 .cta__img::before {
   content: "";
   position: absolute;
   inset: 0;
   border: 4px solid var(--rust);
   z-index: 3;
+
   transform: translate(12px, 12px);
+  transition: transform var(--t-medium) ease;
+}
+
+/* border hover transition*/
+.cta__img:hover::before {
+  transform: translate(4px, 4px);
+}
+
+/* cta image zoom */
+.cta__img img {
+  transition: transform var(--t-slow) var(--ease-smooth);
+}
+
+.cta__img:hover img {
+  transform: scale(1.04);
 }
 
 /* ===================================================================
@@ -844,14 +924,12 @@ figcaption {
    =================================================================== */
 .footer {
   padding: 3rem var(--gutter) 2rem;
-
   background: var(--black);
   color: var(--white);
   border-top: 3px solid var(--rust);
 }
 
 .footer__grid {
-  
   display: grid;
   grid-template-columns: auto 1fr 1fr;
   grid-template-rows: auto auto;
@@ -882,6 +960,12 @@ figcaption {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.5);
+
+  transition: color var(--t-fast) ease;
+}
+
+.footer__nav a:hover {
+  color: var(--rust-lt);
 }
 
 .footer__address {
