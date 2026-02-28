@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>lab 3: advanced css layout LENS COLLECTIVE — Photography Club</title>
+    <title>LENS COLLECTIVE — Photography Club</title>
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,20 +36,12 @@
     <header class="hero" id="home">
       <div class="hero__grid">
         <div class="hero__eyebrow">
-          <span class="ticker">
-            SPRING EXHIBITION 2026 &nbsp;&nbsp;◆&nbsp;&nbsp; OPEN SUBMISSIONS
+          <span class="ticker"
+            >SPRING EXHIBITION 2026 &nbsp;&nbsp;◆&nbsp;&nbsp; OPEN SUBMISSIONS
             &nbsp;&nbsp;◆&nbsp;&nbsp; NEW MEMBERS WELCOME
             &nbsp;&nbsp;◆&nbsp;&nbsp; SPRING EXHIBITION 2026
-            &nbsp;&nbsp;◆&nbsp;&nbsp; OPEN SUBMISSIONS &nbsp;&nbsp;◆&nbsp;&nbsp;
-            NEW MEMBERS WELCOME &nbsp;&nbsp;◆&nbsp;&nbsp;
-          </span>
-        </div>
-
-        <div class="hero__number">
-          <span>2</span>
-          <span>0</span>
-          <span>2</span>
-          <span>6</span>
+            &nbsp;&nbsp;◆&nbsp;&nbsp;</span
+          >
         </div>
 
         <div class="hero__title-block">
@@ -62,7 +55,7 @@
         <div class="hero__img hero__img--a">
           <img
             src="https://picsum.photos/seed/lens1/600/800"
-            alt="Featured photograph"
+            alt="Featured photo"
           />
           <div class="hero__img-label">© Mira Santos, 2025</div>
         </div>
@@ -70,7 +63,7 @@
         <div class="hero__img hero__img--b">
           <img
             src="https://picsum.photos/seed/lens2/500/400"
-            alt="Featured photograph"
+            alt="Featured photo"
           />
         </div>
 
@@ -82,14 +75,32 @@
           </p>
           <a href="#gallery" class="btn btn--outline">View Current Show →</a>
         </div>
+
+        <div class="hero__number">
+          <span>2</span>
+          <span>0</span>
+          <span>2</span>
+          <span>6</span>
+        </div>
       </div>
     </header>
 
-    <!-- BAND -->
+    <!-- MARQUEE BAND -->
     <div class="band">
-      ANALOG &nbsp;/&nbsp; DIGITAL &nbsp;/&nbsp; FILM &nbsp;/&nbsp; DARKROOM
-      &nbsp;/&nbsp; STREET &nbsp;/&nbsp; PORTRAIT &nbsp;/&nbsp; LANDSCAPE
-      &nbsp;/&nbsp; MACRO &nbsp;/&nbsp; INFRARED &nbsp;/&nbsp; MEDIUM FORMAT
+      <div class="band__track">
+        <span
+          >ANALOG &nbsp;/&nbsp; DIGITAL &nbsp;/&nbsp; FILM &nbsp;/&nbsp;
+          DARKROOM &nbsp;/&nbsp; STREET &nbsp;/&nbsp; PORTRAIT &nbsp;/&nbsp;
+          LANDSCAPE &nbsp;/&nbsp; MACRO &nbsp;/&nbsp; INFRARED &nbsp;/&nbsp;
+          MEDIUM FORMAT &nbsp;/&nbsp;</span
+        >
+        <span
+          >ANALOG &nbsp;/&nbsp; DIGITAL &nbsp;/&nbsp; FILM &nbsp;/&nbsp;
+          DARKROOM &nbsp;/&nbsp; STREET &nbsp;/&nbsp; PORTRAIT &nbsp;/&nbsp;
+          LANDSCAPE &nbsp;/&nbsp; MACRO &nbsp;/&nbsp; INFRARED &nbsp;/&nbsp;
+          MEDIUM FORMAT &nbsp;/&nbsp;</span
+        >
+      </div>
     </div>
 
     <!-- ===================================================================
@@ -104,10 +115,7 @@
 
       <div class="gallery__grid">
         <figure class="gallery__item gallery__item--tall">
-          <img
-            src="https://picsum.photos/seed/photo3/600/900"
-            alt="Remnants of Industry"
-          />
+          <img src="https://picsum.photos/seed/photo3/600/900" alt="Photo 1" />
           <figcaption>
             <span class="fig__num">01</span>
             <span class="fig__title">Remnants of Industry</span>
@@ -116,10 +124,7 @@
         </figure>
 
         <figure class="gallery__item gallery__item--wide">
-          <img
-            src="https://picsum.photos/seed/photo4/900/500"
-            alt="Light Study No. 4"
-          />
+          <img src="https://picsum.photos/seed/photo4/900/500" alt="Photo 2" />
           <figcaption>
             <span class="fig__num">02</span>
             <span class="fig__title">Light Study No. 4</span>
@@ -127,11 +132,8 @@
           </figcaption>
         </figure>
 
-        <figure class="gallery__item gallery__item--sq gallery__item--sq-a">
-          <img
-            src="https://picsum.photos/seed/photo5/500/500"
-            alt="Portraits, Unposed"
-          />
+        <figure class="gallery__item gallery__item--sq">
+          <img src="https://picsum.photos/seed/photo5/500/500" alt="Photo 3" />
           <figcaption>
             <span class="fig__num">03</span>
             <span class="fig__title">Portraits, Unposed</span>
@@ -139,11 +141,8 @@
           </figcaption>
         </figure>
 
-        <figure class="gallery__item gallery__item--sq gallery__item--sq-b">
-          <img
-            src="https://picsum.photos/seed/photo6/500/500"
-            alt="Dusk Protocol"
-          />
+        <figure class="gallery__item gallery__item--sq">
+          <img src="https://picsum.photos/seed/photo6/500/500" alt="Photo 4" />
           <figcaption>
             <span class="fig__num">04</span>
             <span class="fig__title">Dusk Protocol</span>
@@ -152,13 +151,11 @@
         </figure>
 
         <figure class="gallery__item gallery__item--feature">
-          <img
-            src="https://picsum.photos/seed/photo7/1000/700"
-            alt="The Ordinary Hours"
-          />
+          <img src="https://picsum.photos/seed/photo7/1000/700" alt="Photo 5" />
           <div class="gallery__feature-text">
             <p class="gallery__pullquote">
-              "Photography is the art of observation."
+              "Photography is the art of observation — it's about finding
+              something interesting in an ordinary place."
             </p>
             <span class="gallery__attrib">— Elliott Erwitt</span>
           </div>
@@ -170,13 +167,10 @@
         </figure>
 
         <figure class="gallery__item gallery__item--narrow">
-          <img
-            src="https://picsum.photos/seed/photo8/400/700"
-            alt="Steel & Shadow"
-          />
+          <img src="https://picsum.photos/seed/photo8/400/700" alt="Photo 6" />
           <figcaption>
             <span class="fig__num">06</span>
-            <span class="fig__title">Steel &amp; Shadow</span>
+            <span class="fig__title">Steel & Shadow</span>
             <span class="fig__author">P. Chen</span>
           </figcaption>
         </figure>
@@ -250,10 +244,7 @@
       <div class="members__grid">
         <article class="member-card">
           <div class="member-card__img">
-            <img
-              src="https://picsum.photos/seed/mem1/400/500"
-              alt="Mira Santos"
-            />
+            <img src="https://picsum.photos/seed/mem1/400/500" alt="Member" />
           </div>
           <div class="member-card__info">
             <span class="member-card__name">Mira Santos</span>
@@ -263,14 +254,14 @@
               2018.
             </p>
           </div>
+          <div class="member-card__hover">
+            <span>View Portfolio →</span>
+          </div>
         </article>
 
         <article class="member-card">
           <div class="member-card__img">
-            <img
-              src="https://picsum.photos/seed/mem2/400/500"
-              alt="James Okafor"
-            />
+            <img src="https://picsum.photos/seed/mem2/400/500" alt="Member" />
           </div>
           <div class="member-card__info">
             <span class="member-card__name">James Okafor</span>
@@ -280,14 +271,14 @@
               them.
             </p>
           </div>
+          <div class="member-card__hover">
+            <span>View Portfolio →</span>
+          </div>
         </article>
 
         <article class="member-card">
           <div class="member-card__img">
-            <img
-              src="https://picsum.photos/seed/mem3/400/500"
-              alt="Camila Vásquez"
-            />
+            <img src="https://picsum.photos/seed/mem3/400/500" alt="Member" />
           </div>
           <div class="member-card__info">
             <span class="member-card__name">Camila Vásquez</span>
@@ -296,19 +287,22 @@
               Chemigrams and lumen prints — where photography meets painting.
             </p>
           </div>
+          <div class="member-card__hover">
+            <span>View Portfolio →</span>
+          </div>
         </article>
 
         <article class="member-card">
           <div class="member-card__img">
-            <img
-              src="https://picsum.photos/seed/mem4/400/500"
-              alt="Taro Nakamura"
-            />
+            <img src="https://picsum.photos/seed/mem4/400/500" alt="Member" />
           </div>
           <div class="member-card__info">
             <span class="member-card__name">Taro Nakamura</span>
             <span class="member-card__style">Street / Digital</span>
             <p>Quiet moments in loud cities, shot on a battered Ricoh GR.</p>
+          </div>
+          <div class="member-card__hover">
+            <span>View Portfolio →</span>
           </div>
         </article>
       </div>
@@ -358,14 +352,16 @@
           Open Wed–Sun, 11am–8pm
         </div>
         <div class="footer__copy">
-          © 2026 Jennifer Landers Designs-Lens Collective . All photographs
-          belong to their respective artists. This is a psuedo site. It was
-          created for an assignment in a web design class at Diablo Valley
-          College. Copy was created using AI.
+          © 2026 Jennifer Landers Designs - Lens Collective . All photographs
+          belong to their respective artists. This is a psuedo site. This
+          fictitious website was created as an academic exercise for the Diablo
+          Valley College course, ARTDM-172:Web Design I. In no way should this
+          content be considered or used as a source of factual public
+          information. Copy was created using AI.
         </div>
       </div>
     </footer>
   </body>
 </html>
 
-<!-- Still need to add class footer, and header additions-->
+<!-- Still need to add assignment  footer, and header additions-->
